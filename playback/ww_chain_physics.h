@@ -155,8 +155,9 @@ inline V ProjectOutsideAllCapsulesOnSphere(V proposed,V origin,double length,V p
         if(ContactClearance(candidate,scratch,mask,particle_radius)>=0)high=t;else low=t;}
     return origin+Unit(direction*(1-high)+escape*high)*length;
 }
+enum class StepMode { Realtime, Fixed120Hz };
 inline bool Step(const Prepared& p,const Control& c,const sub::TransformBytes* pose,uint32_t count,
-    Runtime* runtime,Scratch* scratch,sub::FixedPlan* out) noexcept {
+    Runtime* runtime,Scratch* scratch,sub::FixedPlan* out,StepMode mode=StepMode::Realtime) noexcept {
     out->count=0;auto& r=*runtime;auto& s=*scratch;
     if(!c.enabled){Reset(runtime);return true;}
     for(uint32_t i=0;i<count;++i){s.targets[i]=Position(pose[i]);s.output[i]=pose[i];
@@ -173,7 +174,8 @@ inline bool Step(const Prepared& p,const Control& c,const sub::TransformBytes* p
             if(p.particles[i].enabled&&!p.particles[i].pinned)r.position[i]=r.previous[i]=s.rest[i];
     }
     for(uint32_t k=0;k<p.capsule_count;++k){const auto& binding=p.capsules[k];s.capsules[k]={s.targets[binding.a],s.targets[binding.b],binding.radius_ue,binding.radius_ue,true};}
-    const double dt=discontinuity?1./60:c.clock_seconds-r.clock;
+    const bool fixed=mode==StepMode::Fixed120Hz;
+    const double dt=fixed ? 1./120 : (discontinuity?1./60:c.clock_seconds-r.clock);
     const double frame_time=(std::min)(dt,1./15);
     if(c.link_turn_rate>0)
         for(uint32_t i=1;i<count;++i)s.frame_direction[i]=r.position[i]-r.position[uint32_t(p.parents[i])];
@@ -190,7 +192,7 @@ inline bool Step(const Prepared& p,const Control& c,const sub::TransformBytes* p
             r.position[i]=move(r.position[i]);r.previous[i]=move(r.previous[i]);
             if(p.particles[i].pinned)r.position[i]=r.previous[i]=s.targets[i];}
     }else{
-        const uint32_t substeps=(std::max)(1u,uint32_t(std::ceil(dt*120)));const double h=dt/substeps;
+        const uint32_t substeps=fixed ? 1u : (std::max)(1u,uint32_t(std::ceil(dt*120)));const double h=dt/substeps;
         for(uint32_t step=0;step<substeps;++step){
             for(uint32_t i=0;i<count;++i){const auto& config=p.particles[i];if(!config.enabled||config.pinned){r.position[i]=r.previous[i]=s.targets[i];continue;}
                 const double damping=std::pow((std::max)(0.,1-double(config.damping)),h*60);
@@ -311,5 +313,20 @@ inline bool Step(const Prepared& p,const Control& c,const sub::TransformBytes* p
         if(sub::Changed(patch))out->patches[out->count++]=patch;
     }
     return true;
+}
+// One external sample per solver interval. Never infer the substep count from
+// the difference of two rounded absolute times (ceil can add an extra step).
+inline bool StepFixed120(const Prepared& p,Control c,uint64_t tick,const sub::TransformBytes* pose,
+    uint32_t count,Runtime* runtime,Scratch* scratch,sub::FixedPlan* out) noexcept {
+    out->count=0;
+    if(!c.enabled || !c.epoch || tick>1200000000 || !count || count!=p.count || count>kLimit)return false;
+    if(!tick){
+        if(runtime->ready)return false; // an explicit Reset is required for a new run
+    }else if(!runtime->ready || runtime->epoch!=c.epoch || runtime->clock!=double(tick-1)/120)return false;
+    c.clock_seconds=c.cursor_seconds=double(tick)/120;
+    c.playing=true;
+    c.reset=tick==0;
+    c.settle_while_paused=false;
+    return Step(p,c,pose,count,runtime,scratch,out,StepMode::Fixed120Hz);
 }
 }} // namespace wwp_playback::ww_chain

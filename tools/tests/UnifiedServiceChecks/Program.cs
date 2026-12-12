@@ -225,7 +225,7 @@ if (args.Length >= 2 && args[0] is "--prepare-actors" or "--prepare-owned")
         writer.Write(face ? 2u : 0u);
         if (face) foreach (var frame in new uint[] { 0, 150 }) { Text("A", 15); writer.Write(frame); writer.Write(frame == 0 ? 0f : 1f); }
         writer.Write(face ? 0u : 2u);
-        if (!face) foreach (var frame in new uint[] { 0, 90 }) { writer.Write(frame); writer.Write(-45f); writer.Write(0f); writer.Write(10f); writer.Write(0f); writer.Write(0f); writer.Write(0f); writer.Write(0f); for (var i = 0; i < 6; i++) writer.Write(new byte[] { 20, 20, 107, 107 }); writer.Write(45u); writer.Write((byte)0); }
+        if (!face) foreach (var frame in new uint[] { 0, 90 }) { writer.Write(frame); writer.Write(-45f); writer.Write(frame / 10f); writer.Write(10f); writer.Write(0f); writer.Write(0f); writer.Write(0f); writer.Write(0f); for (var i = 0; i < 6; i++) writer.Write(new byte[] { 20, 20, 107, 107 }); writer.Write(45u); writer.Write((byte)0); }
         writer.Write(0u); writer.Write(0u); writer.Write(0u);
     }
     var facePath = Path.Combine(fixture, "face-5s.vmd"); Vmd(facePath, true);
@@ -296,6 +296,9 @@ if (args.Length >= 2 && args[0] is "--prepare-actors" or "--prepare-owned")
         Check(OwnedMmdPlaybackService.NativeTargetRoutes(nativeConfig, output).Count == count, "native preparation includes every dynamic actor");
         Console.WriteLine($"PASS: actual cached compilation/preparation for {count} repeated-character actors: {output}");
     }
+    var frameCheck = Array.IndexOf(args, "--frame-check");
+    if (frameCheck >= 0)
+        await FrameExportChecks.RunAsync(args[frameCheck + 1], lastPreparation!, fixture, Check);
     assertions += await CharacterFormChecks.RunAsync(args[1], bodyPath, facePath);
     assertions += await GazeChecks.RunAsync(args[1], fixture, bodyPath, facePath, cameraPath);
     var disabledRequest = new PlaybackSessionRequest([new(bodyPath, CharacterId: selectedCharacter, Slot: 7), new("missing-disabled-input.vmd", Enabled: false, Slot: 9), new(bodyPath, CharacterId: selectedCharacter, Slot: 41)], NativePhysics: false);

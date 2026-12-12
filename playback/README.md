@@ -1,5 +1,7 @@
 # 播放控制组件
 
+[全场景逐帧导出](../docs/FRAME_EXPORT.md) 正在开发。当前可离线核对准备目录中所有演员和 VMD 镜头的逐帧采样。
+
 `player_transport.h` 提供时间轴和预分配 SPSC 控制队列，支持播放、暂停、seek、逐帧、循环、0.1–4 倍速、自然结束保持末帧及停止恢复请求。VMD 加载与游戏状态修改由播放器后端处理。clip duration 使用秒，VMD source frame 为 `seconds * 30`。
 
 ```cpp

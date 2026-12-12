@@ -26,12 +26,13 @@ function Run-Managed([string]$Project, [string[]]$CheckArguments = @()) {
 if (-not $SkipNativeBuild) {
     foreach ($script in $buildInputs.NativeBuilds) { Run-Native $script }
 }
-Run-Native 'tools/tests/run_native_tests.bat' @('unified_transport', 'owned_recovery', 'local_clip', 'foot_calibration', 'hand_mapping',
+Run-Native 'tools/tests/run_native_tests.bat' @('unified_transport', 'frame_export', 'owned_recovery', 'local_clip', 'foot_calibration', 'hand_mapping',
     'camera_diagnostics', 'unified_player_features', 'vmd_name', 'dynamic_actor', 'session_retirement', 'game_compat_resolution',
     'native_function_witness', 'game_object_anchors')
 Run-Managed 'tools/tests/ManagedActorBorrowing/ManagedActorBorrowing.csproj'
 # The WPF projects share their referenced desktop output and must run serially.
-Run-Managed 'tools/tests/UnifiedServiceChecks/ServiceChecks.csproj' @('--prepare-actors', $repo)
+Run-Native 'tools/check_frame_export.bat' @('--build-only')
+Run-Managed 'tools/tests/UnifiedServiceChecks/ServiceChecks.csproj' @('--prepare-actors', $repo, '--frame-check', (Join-Path $repo 'build/frame_export/check.exe'))
 Run-Managed 'tools/tests/UnifiedUiChecks/UnifiedUiChecks.csproj' @($repo, (Join-Path $OutputDirectory 'ui'))
 if (-not $SkipCatalogChecks) {
     & (Join-Path $PSScriptRoot 'validate_owned_character_catalog.ps1') -Root $repo -ReportPath (Join-Path $OutputDirectory 'catalog.json')
