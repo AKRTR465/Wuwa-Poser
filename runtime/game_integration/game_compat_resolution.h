@@ -37,6 +37,30 @@ inline bool ParseHexBytes(const std::string& text,std::vector<uint8_t>& bytes,st
         if(hi<0||lo<0){error="invalid hexadecimal byte";return false;}parsed.push_back(uint8_t(hi*16+lo));}
     bytes=std::move(parsed);return true;
 }
+struct Pattern {std::vector<uint8_t> bytes,mask;};
+inline bool ValidPattern(const Pattern& pattern) {
+    return !pattern.bytes.empty()&&pattern.bytes.size()<=kMaximumFunctionBytes&&
+        pattern.bytes.size()==pattern.mask.size()&&
+        std::any_of(pattern.mask.begin(),pattern.mask.end(),[](uint8_t mask){return mask!=0;});
+}
+inline bool ParsePattern(const std::string& bytesHex,const std::string& maskHex,Pattern& pattern,std::string& error) {
+    pattern={};
+    Pattern parsed;
+    if(!ParseHexBytes(bytesHex,parsed.bytes,error))return false;
+    if(maskHex.empty())parsed.mask.assign(parsed.bytes.size(),0xff);
+    else if(!ParseHexBytes(maskHex,parsed.mask,error))return false;
+    if(!ValidPattern(parsed)){
+        error="signature mask must match the byte length and contain constrained bits";
+        return false;
+    }
+    pattern=std::move(parsed);
+    return true;
+}
+inline bool Matches(const uint8_t* bytes,const Pattern& pattern) {
+    for(size_t i=0;i<pattern.bytes.size();++i)
+        if(((bytes[i]^pattern.bytes[i])&pattern.mask[i])!=0)return false;
+    return true;
+}
 enum class VerifyStatus {Match,Mismatch,InvalidRange,InvalidBytes,ReadFailed};
 inline const char* Name(VerifyStatus status){switch(status){case VerifyStatus::Match:return "match";case VerifyStatus::Mismatch:return "mismatch";case VerifyStatus::InvalidRange:return "invalid_range";case VerifyStatus::InvalidBytes:return "invalid_bytes";default:return "read_failed";}}
 template<class Read> VerifyStatus VerifyBytes(Read&& read,Address image,Address imageBytes,Address rva,const std::vector<uint8_t>& expected){
@@ -44,6 +68,61 @@ template<class Read> VerifyStatus VerifyBytes(Read&& read,Address image,Address 
     Address address=0;if(!ResolveImageAddress(image,imageBytes,rva,expected.size(),address))return VerifyStatus::InvalidRange;
     std::vector<uint8_t> actual(expected.size());if(!read(address,actual.data(),actual.size()))return VerifyStatus::ReadFailed;
     return actual==expected?VerifyStatus::Match:VerifyStatus::Mismatch;
+}
+enum class ScanStatus {Unique,NotFound,Ambiguous,InvalidRange,InvalidPattern,ReadFailed};
+inline const char* Name(ScanStatus status) {
+    switch(status){
+    case ScanStatus::Unique:return "unique_candidate";
+    case ScanStatus::NotFound:return "not_found";
+    case ScanStatus::Ambiguous:return "ambiguous";
+    case ScanStatus::InvalidRange:return "invalid_range";
+    case ScanStatus::InvalidPattern:return "invalid_pattern";
+    default:return "read_failed";
+    }
+}
+struct ScanResult {ScanStatus status=ScanStatus::NotFound;Address address=0;unsigned matches=0;bool complete=false;};
+template<class Read> ScanResult FindUnique(Read&& read,const std::vector<Range>& input,const Pattern& pattern,size_t chunkBytes=64*1024) {
+    ScanResult result;
+    if(!ValidPattern(pattern)||!chunkBytes||chunkBytes>4*1024*1024){
+        result.status=ScanStatus::InvalidPattern;
+        return result;
+    }
+    auto ranges=input;
+    std::sort(ranges.begin(),ranges.end(),[](const Range& a,const Range& b){return a.address<b.address;});
+    for(size_t i=0;i<ranges.size();++i){
+        if(!ValidRange(ranges[i])||(i&&ranges[i].address<ranges[i-1].address+ranges[i-1].bytes)){
+            result.status=ScanStatus::InvalidRange;
+            return result;
+        }
+    }
+    // Read enough bytes past each chunk to test every start position in it.
+    std::vector<uint8_t> block(chunkBytes+pattern.bytes.size()-1);
+    Address candidate=0;
+    for(const auto& range:ranges){
+        if(range.bytes<pattern.bytes.size())continue;
+        const Address starts=range.bytes-pattern.bytes.size()+1;
+        for(Address offset=0;offset<starts;){
+            const size_t count=size_t((std::min)(Address(chunkBytes),starts-offset));
+            const size_t readBytes=count+pattern.bytes.size()-1;
+            if(!read(range.address+offset,block.data(),readBytes)){
+                result.status=ScanStatus::ReadFailed;
+                return result;
+            }
+            for(size_t i=0;i<count;++i){
+                if(!Matches(block.data()+i,pattern))continue;
+                if(++result.matches>1){
+                    result.status=ScanStatus::Ambiguous;
+                    return result;
+                }
+                candidate=range.address+offset+i;
+            }
+            offset+=count;
+        }
+    }
+    result.complete=true;
+    result.address=candidate;
+    result.status=result.matches==1?ScanStatus::Unique:ScanStatus::NotFound;
+    return result;
 }
 inline uint16_t U16(const uint8_t* p){return uint16_t(p[0])|uint16_t(uint16_t(p[1])<<8);}
 inline uint32_t U32(const uint8_t* p){return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);}

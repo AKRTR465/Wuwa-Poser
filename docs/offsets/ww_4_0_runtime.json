@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "game_version": "4.0.0",
+  "source_sha256": "a79a2a6fa2ecb5c9ad23316b30270be6a61861ac7794c25c347fff9ee9982d10",
+  "status": "runtime_scenarios_verified",
+  "date": "2026-12-24",
+  "profile_id": "wuwa-4.0.0-physics-check-v1",
+  "provenance": {
+    "reflected_fields": "ww_4_0_0.json; exact disk executable and property descriptors",
+    "native_function_bytes": "../../data/runtime_contracts/native_functions_4_0.json; 26 consistent functions across two in-process captures",
+    "object_name_anchors": "unique pair, cross-validated against live UObject identities and names",
+    "thread": "two distinct diagnostic references; initialized flag 1 and registered thread equals window thread",
+    "engine_frame_samples": [
+      128409,
+      128412,
+      128415,
+      128418
+    ],
+    "gravity_conjugate_signs": [
+      -1,
+      -1,
+      -1,
+      1
+    ]
+  },
+  "changed_constants": {
+    "GObjectsRva": {
+      "previous": "0x970d150",
+      "current": "0xa3b7740"
+    },
+    "NamePoolRva": {
+      "previous": "0x96d04c0",
+      "current": "0xa356a80"
+    },
+    "EngineFrameRva": {
+      "previous": "0x9698458",
+      "current": "0xa342f48"
+    },
+    "FunctionSetMorphTargetRva": {
+      "previous": "0x4d13810",
+      "current": "0x561cb00"
+    },
+    "FunctionUpdateCameraRva": {
+      "previous": "0x51d6560",
+      "current": "0x5b11b10"
+    },
+    "VtableLocalToComponentRva": {
+      "previous": "0x813b708",
+      "current": "0x8cc9498"
+    },
+    "VtableKawaiiPhysicsSingleRva": {
+      "previous": "0x71c86f0",
+      "current": "0x8330a00"
+    },
+    "ComponentAssetOffset": {
+      "previous": "0x5d0",
+      "current": "0x618"
+    },
+    "ComponentMainAnimOffset": {
+      "previous": "0x910",
+      "current": "0x960"
+    },
+    "ComponentExternalRouteOffset": {
+      "previous": "0x145a",
+      "current": "0x14f2"
+    },
+    "AssetSkeletonOffset": {
+      "previous": "0xe8",
+      "current": "0xf0"
+    },
+    "AssetRefBoneInfoOffset": {
+      "previous": "0x3c8",
+      "current": "0x3d0"
+    },
+    "AssetMorphArrayOffset": {
+      "previous": "0x378",
+      "current": "0x380"
+    },
+    "ComponentMorphMapOffset": {
+      "previous": "0xef0",
+      "current": "0xf40"
+    },
+    "ComponentPoseBuffer0Offset": {
+      "previous": "0x630",
+      "current": "0x678"
+    },
+    "ComponentPoseBuffer1Offset": {
+      "previous": "0x640",
+      "current": "0x688"
+    },
+    "ComponentPublishedPoseOffset": {
+      "previous": "0x680",
+      "current": "0x6c8"
+    },
+    "ComponentLocalPoseOffset": {
+      "previous": "0x950",
+      "current": "0x9a0"
+    },
+    "ComponentPoseReadIndexOffset": {
+      "previous": "0x6c0",
+      "current": "0x708"
+    },
+    "ComponentPosePreviousIndexOffset": {
+      "previous": "0x6c4",
+      "current": "0x70c"
+    },
+    "ComponentPoseGenerationOffset": {
+      "previous": "0x6c8",
+      "current": "0x710"
+    },
+    "ComponentPoseFlagsOffset": {
+      "previous": "0x80c",
+      "current": "0x854"
+    },
+    "AnimProxyBoneContainerOffset": {
+      "previous": "0x5a0",
+      "current": "0x5b0"
+    },
+    "FunctionLocalToComponentBytes": {
+      "previous": "0x21e",
+      "current": 542
+    },
+    "FunctionSharedSkeletalControlEvaluateCSBytes": {
+      "previous": "0xfd",
+      "current": 253
+    },
+    "FunctionSharedSkeletalControlUpdateBytes": {
+      "previous": "0x1cd",
+      "current": 461
+    },
+    "FunctionGroupEvaluateBytes": {
+      "previous": "0x1ab",
+      "current": 427
+    },
+    "FunctionAllocateSerialNumberBytes": {
+      "previous": "0xa9",
+      "current": 169
+    },
+    "FunctionAssignWeakObjectBytes": {
+      "previous": "0x3b",
+      "current": 59
+    },
+    "CameraCacheOffset": {
+      "previous": "0x2f00",
+      "current": "0x2f40"
+    },
+    "CameraLastCacheOffset": {
+      "previous": "0x39d0",
+      "current": "0x3a20"
+    },
+    "FunctionPublishRva": {
+      "previous": "0x4cfc880",
+      "current": "0x56005d0"
+    },
+    "SlotComponentPublishRva": {
+      "previous": "0x818d1c0",
+      "current": "0x8d1f358"
+    },
+    "RegisteredGameThreadIdRva": {
+      "previous": "0x9698480",
+      "current": "0xa342f70"
+    },
+    "RegisteredGameThreadInitializedRva": {
+      "previous": "0x9698490",
+      "current": "0xa342f80"
+    },
+    "FunctionGroupUpdatePhysicsSettingsBytes": {
+      "previous": "0x471",
+      "current": 1137
+    },
+    "FunctionGroupSimulateBytes": {
+      "previous": "0x18fe",
+      "current": 6398
+    },
+    "FunctionGroupApplyResultBytes": {
+      "previous": "0x6af",
+      "current": 1711
+    },
+    "FunctionGroupUpdateCapsuleLimitsBytes": {
+      "previous": "0x241",
+      "current": 577
+    },
+    "FunctionGroupWorldCollisionBytes": {
+      "previous": "0x486",
+      "current": 1158
+    },
+    "FunctionGroupCollisionCandidateBytes": {
+      "previous": "0x476",
+      "current": 1142
+    },
+    "FunctionCapsuleContactsABytes": {
+      "previous": "0x262",
+      "current": 610
+    },
+    "FunctionCapsuleContactsBBytes": {
+      "previous": "0x2af",
+      "current": 687
+    },
+    "FunctionCapsuleContactsCBytes": {
+      "previous": "0x3d3",
+      "current": 979
+    },
+    "GravityConjugateSignsRva": {
+      "previous": "0x954a290",
+      "current": "0xa219380"
+    },
+    "VtableKawaiiPhysicsGroupRva": {
+      "previous": "0x71c8828",
+      "current": "0x8330b38"
+    },
+    "SourceBuildSha256": {
+      "previous": "38b3980f0436d8ead42a0ff8c45c183936ed02cd8b4b33944a03316b68cfd887",
+      "current": "a79a2a6fa2ecb5c9ad23316b30270be6a61861ac7794c25c347fff9ee9982d10"
+    },
+    "FunctionAllocateSerialNumberRva": {
+      "previous": "0x30f3e80",
+      "current": "0x3946210"
+    },
+    "FunctionAssignWeakObjectRva": {
+      "previous": "0x3106f30",
+      "current": "0x3959620"
+    },
+    "FunctionLocalToComponentRva": {
+      "previous": "0x4b14450",
+      "current": "0x53faf90"
+    },
+    "FunctionSharedSkeletalControlEvaluateCSRva": {
+      "previous": "0x46a8910",
+      "current": "0x4f84440"
+    },
+    "FunctionSharedSkeletalControlUpdateRva": {
+      "previous": "0x46e2880",
+      "current": "0x4fbfa80"
+    },
+    "FunctionGroupEvaluateRva": {
+      "previous": "0xa567f0",
+      "current": "0x26836f0"
+    },
+    "FunctionGroupInitializeBoneReferencesRva": {
+      "previous": "0xa593c0",
+      "current": "0x2685e20"
+    },
+    "FunctionGroupInitializeModifyBonesRva": {
+      "previous": "0xa58910",
+      "current": "0x2685370"
+    },
+    "FunctionComponentSpaceTransformGetterRva": {
+      "previous": "0xa57f20",
+      "current": "0x17ed6d0"
+    },
+    "FunctionAnimInstanceRootEvaluationCounterRva": {
+      "previous": "0x4af5f30",
+      "current": "0x53dc540"
+    },
+    "FunctionCachedPoseEvaluationCounterRva": {
+      "previous": "0x4b16290",
+      "current": "0x53fcdd0"
+    },
+    "FunctionSkeletalControlLODAllowedRva": {
+      "previous": "0x4b23790",
+      "current": "0x540a330"
+    },
+    "FunctionGroupIsValidToEvaluateRva": {
+      "previous": "0xa59700",
+      "current": "0x2686130"
+    },
+    "FunctionSharedUpdateInternalRva": {
+      "previous": "0xa5d4d0",
+      "current": "0x2688ae0"
+    },
+    "FunctionGroupUpdatePhysicsSettingsRva": {
+      "previous": "0xa5d990",
+      "current": "0x2688fa0"
+    },
+    "FunctionGroupSimulateRva": {
+      "previous": "0xa5b750",
+      "current": "0x2686d60"
+    },
+    "FunctionGroupApplyResultRva": {
+      "previous": "0xa51030",
+      "current": "0x2680150"
+    },
+    "FunctionGroupUpdateCapsuleLimitsRva": {
+      "previous": "0xa5d280",
+      "current": "0x2688890"
+    },
+    "FunctionGroupWorldCollisionRva": {
+      "previous": "0xa5eaf0",
+      "current": "0x268a100"
+    },
+    "FunctionGroupCollisionCandidateRva": {
+      "previous": "0xa4c220",
+      "current": "0x267b340"
+    },
+    "FunctionCapsuleContactsARva": {
+      "previous": "0xa4ff20",
+      "current": "0x267f040"
+    },
+    "FunctionCapsuleContactsBRva": {
+      "previous": "0xa4ce90",
+      "current": "0x267bfb0"
+    },
+    "FunctionCapsuleContactsCRva": {
+      "previous": "0xa4cab0",
+      "current": "0x267bbd0"
+    }
+  },
+  "native_functions": [
+    {
+      "label": "ConvertLocalToComponentEvaluate",
+      "rva": "0x53faf90",
+      "bytes": 542,
+      "sha256": "a0a70a6ecbf9e5a0c5a43cb9f6062dcf8f41f05e8b75c28eeacda03f175b2c3d"
+    },
+    {
+      "label": "SharedSkeletalControlEvaluateCS",
+      "rva": "0x4f84440",
+      "bytes": 253,
+      "sha256": "1ff99b770e2a523beb8f9a3c8452966694a39404847021c3bd6a42b87e74db4d"
+    },
+    {
+      "label": "SharedSkeletalControlUpdate",
+      "rva": "0x4fbfa80",
+      "bytes": 461,
+      "sha256": "cb940dc783bf3b239bbc2a7844c0d3541ab2fbaf3e56a21a774b2b9a50620970"
+    },
+    {
+      "label": "GroupEvaluate",
+      "rva": "0x26836f0",
+      "bytes": 427,
+      "sha256": "0466895975dd60703668f1f2f9c5e061a32a43710c4925c2fb4a52e54ecaf129"
+    },
+    {
+      "label": "GroupInitializeBoneReferences",
+      "rva": "0x2685e20",
+      "bytes": 315,
+      "sha256": "c22dbbd91c68abfeb3e8c665d82a3b2aa04500e786ed7a50f08d7826a058446e"
+    },
+    {
+      "label": "GroupInitializeModifyBones",
+      "rva": "0x2685370",
+      "bytes": 2458,
+      "sha256": "04a979224f336eee27b720c69b601afc8851b69e7a43286aaeb2812a6a66b5f1"
+    },
+    {
+      "label": "ComponentSpaceTransformGetter",
+      "rva": "0x17ed6d0",
+      "bytes": 194,
+      "sha256": "c7aa079793deadfd057811af88a5f9b9b2446c20a2f824c6de6d5c119145d00d"
+    },
+    {
+      "label": "AnimInstanceRootEvaluationCounterWitness",
+      "rva": "0x53dc540",
+      "bytes": 1777,
+      "sha256": "0457972ec95ab557e24f63496da16fef0dd4f83ea231aede641594896602c212"
+    },
+    {
+      "label": "CachedPoseEvaluationCounterWitness",
+      "rva": "0x53fcdd0",
+      "bytes": 606,
+      "sha256": "efa2182b0db1fd78b2d3063e91a8e9124792972433db1d1883c3631aaf356ac0"
+    },
+    {
+      "label": "SkeletalControlLODAllowed",
+      "rva": "0x540a330",
+      "bytes": 166,
+      "sha256": "e81332ff0732d5cb22a39ff3fc71754b64436d87e9a6b514a580a9b648486147"
+    },
+    {
+      "label": "GroupIsValidToEvaluate",
+      "rva": "0x2686130",
+      "bytes": 239,
+      "sha256": "a97da4f9de2918c0317ab953c7283a50a68e09541abb0b403ab04e5a7bf4f07a"
+    },
+    {
+      "label": "SharedUpdateInternal",
+      "rva": "0x2688ae0",
+      "bytes": 78,
+      "sha256": "1ccaa9f1f972d9a228d7fe4930b31c5c2af5bb0f0358b73bb5f5dcf52a5a6e5b"
+    },
+    {
+      "label": "FUObjectArray_AllocateSerialNumber",
+      "rva": "0x3946210",
+      "bytes": 169,
+      "sha256": "04df21c7bf9c481d43ce42c31113e196c991497cdb57d8c9f139133d82b460cc"
+    },
+    {
+      "label": "FWeakObjectPtr_AssignObject",
+      "rva": "0x3959620",
+      "bytes": 59,
+      "sha256": "770b830d9c90f6021ea475787e89004b15eb53c0df40a9cc89e150a4bb0a4062"
+    },
+    {
+      "label": "GroupUpdatePhysicsSettings",
+      "rva": "0x2688fa0",
+      "bytes": 1137,
+      "sha256": "28d90404bd033a5e518b8ea93980d37a09141dd875f89bd77bd8f23ce0fc22d8"
+    },
+    {
+      "label": "GroupSimulate",
+      "rva": "0x2686d60",
+      "bytes": 6398,
+      "sha256": "2efad32707a4f3ef5bebbd74d9e0f18422d4f39a2268da55edbdc1ff882733a1"
+    },
+    {
+      "label": "GroupApplyResult",
+      "rva": "0x2680150",
+      "bytes": 1711,
+      "sha256": "24cb9ac6a97f33874452ed3d887968b03df792db88c4af6813d35cf28b527fcc"
+    },
+    {
+      "label": "GroupUpdateCapsuleLimits",
+      "rva": "0x2688890",
+      "bytes": 577,
+      "sha256": "e387f68276576aa807ad3657cbc75d085bcd6017656866f854ccedbb36374d08"
+    },
+    {
+      "label": "GroupWorldCollision",
+      "rva": "0x268a100",
+      "bytes": 1158,
+      "sha256": "b6ece04fecb84c5299960c49452c3bc4cedf4186c3323625880bb9ce45c9235d"
+    },
+    {
+      "label": "GroupCollisionCandidate",
+      "rva": "0x267b340",
+      "bytes": 1142,
+      "sha256": "d6902906805427b4287ecd6e2b21b670fd4feb87612edc8f6d516f8d90ec6073"
+    },
+    {
+      "label": "CapsuleContactsA",
+      "rva": "0x267f040",
+      "bytes": 610,
+      "sha256": "18d7c5384c2f232d4618d60f4605f7cfae6f00905950d49dfbc347cb45ec4691"
+    },
+    {
+      "label": "CapsuleContactsB",
+      "rva": "0x267bfb0",
+      "bytes": 687,
+      "sha256": "2e631cf9533a456fb0d81d3f67395740b05316ae04fbea3a59135bfe3f24e9cd"
+    },
+    {
+      "label": "CapsuleContactsC",
+      "rva": "0x267bbd0",
+      "bytes": 979,
+      "sha256": "732efa77a9e0297aab10343885dd59f9501767ae1b3f3c2f9222c6795de98440"
+    },
+    {
+      "label": "Publish",
+      "rva": "0x56005d0",
+      "bytes": 671,
+      "sha256": "b4782cb2a389cf2f7a11e5539bdac322905333d641952c30b176dc0ad9d22e6b"
+    },
+    {
+      "label": "UpdateCamera",
+      "rva": "0x5b11b10",
+      "bytes": 982,
+      "sha256": "820f5f2dadcc9d9e21ed5f9c4cdf04575ae69e2cc27c7d51ba0d652a79475d69"
+    },
+    {
+      "label": "SetMorphTarget",
+      "rva": "0x561cb00",
+      "bytes": 205,
+      "sha256": "66574b9b52863b5ec18a3bbec408c7196ab6e4ff78f649c2866d4a1004a6bcf3"
+    }
+  ],
+  "managed_interface": {
+    "helper": "WwPoser.ScenePlayback.ManagedBridge40.dll",
+    "ChangeMesh_child_type": "List<UiModelChildMeshParam>",
+    "child_fields": [
+      "SlotKey",
+      "SkeletalMesh",
+      "ComponentName",
+      "DefaultVisible"
+    ],
+    "live_metadata_verified": true,
+    "special_form_adapter_live_verified": false
+  },
+  "runtime_checks": [
+    {
+      "check": "native physics actor loaded paused",
+      "passed": true
+    },
+    {
+      "check": "paused start at exact frame zero",
+      "passed": true
+    },
+    {
+      "check": "expression and VMD camera initialized",
+      "passed": true
+    },
+    {
+      "check": "play and pause advance native timeline",
+      "passed": true
+    },
+    {
+      "check": "seek while paused",
+      "passed": true
+    },
+    {
+      "check": "full model pose subscription",
+      "passed": true
+    },
+    {
+      "check": "native damping cache readback",
+      "passed": true
+    },
+    {
+      "check": "native damping restoration",
+      "passed": true
+    },
+    {
+      "check": "capsule disable readback",
+      "passed": true
+    },
+    {
+      "check": "capsule restoration",
+      "passed": true
+    },
+    {
+      "check": "camera switching and track height",
+      "passed": true
+    },
+    {
+      "check": "looping native playback",
+      "passed": true
+    },
+    {
+      "check": "native actor, camera and hooks restored",
+      "passed": true
+    },
+    {
+      "check": "standing preview after playback in same game",
+      "passed": true
+    },
+    {
+      "check": "standing preview restoration",
+      "passed": true
+    },
+    {
+      "check": "two actors with native physics loaded",
+      "passed": true
+    },
+    {
+      "check": "both actors received native motion",
+      "passed": true
+    },
+    {
+      "check": "two actor restoration",
+      "passed": true
+    }
+  ],
+  "sessions": [
+    {
+      "test": "smoke_direct_v2_result.json",
+      "status": "completed",
+      "body_frames": 360,
+      "native_input_frames": 0,
+      "native_input_error": 0,
+      "native_restoration_verified": true,
+      "managed_restoration_verified": true
+    },
+    {
+      "test": "smoke_native_v2_result.json",
+      "status": "completed",
+      "body_frames": 355,
+      "native_input_frames": 355,
+      "native_input_error": 0,
+      "native_restoration_verified": true,
+      "managed_restoration_verified": true
+    },
+    {
+      "test": "two actors, native physics",
+      "status": "owned_mmd_retirement_recorded",
+      "actors": [
+        {
+          "slot": 1,
+          "frames": 209,
+          "groups": 9,
+          "activation_observed": true
+        },
+        {
+          "slot": 2,
+          "frames": 209,
+          "groups": 6,
+          "activation_observed": true
+        }
+      ],
+      "native_restoration_verified": true,
+      "managed_restoration_verified": true
+    }
+  ],
+  "limitations": [
+    "Existing character and graph resource catalog retains 3.8 source evidence; 4.0 new characters not added.",
+    "Current scene contains trial role IDs, so live tests created independent actors and did not verify regular-team borrowing.",
+    "Special forms, all character/skin combinations, scene hiding and recording were not exhaustively live-tested."
+  ]
+}

@@ -11,8 +11,12 @@
 namespace feature=unified_player_features;
 namespace play=wwp_playback;
 namespace sub=wwp_ue::subtree_rotation;
+namespace layout=ww_game_compat;
 constexpr auto kCurrentPov=ww_game_compat::CameraCacheOffset+ww_game_compat::CameraPovOffset;
 constexpr auto kPreviousPov=ww_game_compat::CameraLastCacheOffset+ww_game_compat::CameraPovOffset;
+constexpr auto kMorphData=layout::ComponentMorphMapOffset+layout::MorphMapDataOffset;
+constexpr auto kMorphSlots=layout::ComponentMorphMapOffset+layout::MorphMapSlotsOffset;
+constexpr auto kMorphBits=layout::ComponentMorphMapOffset+layout::MorphMapAllocationInlineOffset;
 static unsigned assertions=0,morph_calls=0;
 static void Check(bool condition,const char* message){++assertions;if(!condition){std::cerr<<message<<'\n';std::exit(1);}}
 static bool Near(double x,double y){return std::fabs(x-y)<.001;}
@@ -35,15 +39,17 @@ struct Fixture {
         Put(name_block+4,uint16_t(5*2));std::memcpy((void*)(name_block+6),"Smile",5);
         for(unsigned i=0;i<objects.size();++i){const auto a=Object(i);Put(a,Object(7)+0x1000);Put(a+12,i);Put(a+16,Object(7));
             Put(uint64_t(items[i].data()),a);Put(uint64_t(items[i].data())+16,100+i);}
-        Put(Object(0)+0x2e8,Object(1));Put(Object(0)+0x340,Object(1));Put(Object(0)+0x360,Object(2));Put(Object(1)+0x310,Object(4));
-        for(unsigned mesh:{3u,4u}){Put(Object(mesh)+0x5d0,Object(5));Transform(Object(mesh)+0x1e0,mesh==3?100.f:0.f);}
+        Put(Object(0)+layout::ControllerPawnOffset,Object(1));Put(Object(0)+layout::ControllerAcknowledgedPawnOffset,Object(1));
+        Put(Object(0)+layout::ControllerCameraManagerOffset,Object(2));Put(Object(1)+layout::PawnMeshOffset,Object(4));
+        for(unsigned mesh:{3u,4u}){Put(Object(mesh)+layout::ComponentAssetOffset,Object(5));Transform(Object(mesh)+layout::ComponentToWorldOffset,mesh==3?100.f:0.f);}
         morph_targets[0]=Object(6);Put(Object(5)+ww_game_compat::AssetMorphArrayOffset,play::face_snapshot::ArrayHead{uint64_t(morph_targets.data()),1,1});
-        Put(Object(3)+0xef0,uint64_t(weight_row.data()));Put(Object(3)+0xef8,uint32_t(1));Put(Object(3)+0xf00,uint8_t(1));
+        Put(Object(3)+kMorphData,uint64_t(weight_row.data()));Put(Object(3)+kMorphSlots,uint32_t(1));Put(Object(3)+kMorphBits,uint8_t(1));
         Put(uint64_t(weight_row.data())+12,.2f);
         Transform(uint64_t(first_pose.data()),20);Transform(uint64_t(second_pose.data()),200);
         for(unsigned mesh:{3u,4u}){const auto pose=mesh==3?uint64_t(first_pose.data()):uint64_t(second_pose.data());
-            Put(Object(mesh)+0x630,publish_observer::ArrayHead{pose,1,1});Put(Object(mesh)+0x640,publish_observer::ArrayHead{pose,1,1});
-            Put(Object(mesh)+0x6c0,int32_t(0));Put(Object(mesh)+0x6c4,int32_t(0));}
+            Put(Object(mesh)+layout::ComponentPoseBuffer0Offset,publish_observer::ArrayHead{pose,1,1});
+            Put(Object(mesh)+layout::ComponentPoseBuffer1Offset,publish_observer::ArrayHead{pose,1,1});
+            Put(Object(mesh)+layout::ComponentPoseReadIndexOffset,int32_t(0));Put(Object(mesh)+layout::ComponentPosePreviousIndexOffset,int32_t(0));}
         NativeCamera({0,10,20});
     }
     void NativeCamera(std::array<float,3> position){for(unsigned base:{kCurrentPov,kPreviousPov}){Put(Object(2)+base,position);Put(Object(2)+base+12,std::array<float,3>{0,0,0});Put(Object(2)+base+24,60.f);}}
@@ -52,8 +58,8 @@ struct Fixture {
 // A fixture setter implements the one-key map touched by the real FaceFrame.
 // The shared callback invokes this local function instead of a game RVA.
 static void FixtureMorph(void* mesh,const uint32_t* name,float weight,bool remove){
-    ++morph_calls;const auto address=uint64_t(mesh);const auto row=Get<uint64_t>(address+0xef0);
-    std::memcpy((void*)row,name,12);Put(row+12,weight);Put(address+0xf00,uint8_t(remove&&weight<=1e-8f?0:1));
+    ++morph_calls;const auto address=uint64_t(mesh);const auto row=Get<uint64_t>(address+kMorphData);
+    std::memcpy((void*)row,name,12);Put(row+12,weight);Put(address+kMorphBits,uint8_t(remove&&weight<=1e-8f?0:1));
 }
 static void DirectTest(Fixture& f){
     Check(ww_object::SameName("Facial_FaceLine_a_01_M","Facial_FaceLine_A_01_M")&&
@@ -197,8 +203,8 @@ static void FormationCameraTest(Fixture& f){
         "relative stage reference pins local XY and floor Z without importing global coordinates");
     // Rebase every world component while leaving the global stage stationary.
     // The camera must move with local space even after its orbit was captured.
-    Transform(f.Object(3)+0x1e0,-1900.f,3000.f,-4000.f);
-    Transform(f.Object(4)+0x1e0,-2000.f,3000.f,-4000.f);
+    Transform(f.Object(3)+layout::ComponentToWorldOffset,-1900.f,3000.f,-4000.f);
+    Transform(f.Object(4)+layout::ComponentToWorldOffset,-2000.f,3000.f,-4000.f);
     f.NativeCamera({-2000.f,3010.f,-3980.f});
     Check(feature::CameraFrame(*staged,f.reader,state,true,f.Object(2))&&
         Near(f.CameraPosition()[0],-1989)&&Near(f.CameraPosition()[1],3000)&&Near(f.CameraPosition()[2],-4005),
@@ -208,7 +214,7 @@ static void FormationCameraTest(Fixture& f){
     Check(Near(f.CameraPosition()[0],-2000)&&Near(f.CameraPosition()[1],3010)&&Near(f.CameraPosition()[2],-3980),
         "camera stop restores the rebased native baseline");
     Check(feature::UninstallCamera(*staged),"stage-referenced camera can close cleanly after preparation");
-    Transform(f.Object(3)+0x1e0,100.f);Transform(f.Object(4)+0x1e0);
+    Transform(f.Object(3)+layout::ComponentToWorldOffset,100.f);Transform(f.Object(4)+layout::ComponentToWorldOffset);
 }
 static void CameraTrackHeightTest(Fixture& f){
     auto c=std::make_unique<feature::CameraFeatures>();Json cfg={{"camera_clip_enabled",false},{"camera_mode",0}};

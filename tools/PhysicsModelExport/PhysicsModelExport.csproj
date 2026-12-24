@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../runtime/generated/GameCompat.generated.cs" Link="Generated/GameCompat.generated.cs" />
     <PackageReference Include="CUE4Parse" Version="1.2.2.202610" />
     <PackageReference Include="CUE4Parse-Conversion" Version="1.2.2.202610" />
   </ItemGroup>

@@ -7,7 +7,7 @@
         'tools/mmd_outputs/mmd_body_compile.exe', 'tools/mmd_outputs/mmd_face_compile.exe', 'tools/mmd_outputs/mmd_camera_compile.exe'
     )
     OwnedRuntimeFiles = @(
-        'scene_playback_observer.dll', 'scene_playback_installer.exe', 'WwPoser.ScenePlayback.ManagedBridge.dll'
+        'scene_playback_observer.dll', 'scene_playback_installer.exe', 'WwPoser.ScenePlayback.ManagedBridge40.dll'
     )
     Files = @(
         'tools/recording_bin/ffmpeg.exe', 'tools/recording_bin/ffprobe.exe',
@@ -17,7 +17,8 @@
         'data/dependencies/ffmpeg.json', 'data/dependencies/ffmpeg.README.txt',
         'tools/MMD_PLAYER.md', 'playback/CONTROL_COMMANDS.md',
         'README.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md',
-        'docs/BUILDING.md', 'docs/CHARACTER_FORMS.md', 'docs/GAME_COMPATIBILITY.md'
+        'docs/BUILDING.md', 'docs/CHARACTER_FORMS.md', 'docs/GAME_COMPATIBILITY.md',
+        'docs/offsets/ww_4_0_0.json', 'docs/offsets/ww_4_0_runtime.json'
     )
     Directories = @('licenses', 'data/characters', 'data/runtime_contracts', 'data/game_compat', 'data/native_graphs/runtime')
 }

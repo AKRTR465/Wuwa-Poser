@@ -25,7 +25,7 @@ The runtime build directory contains `runtime_package.json` and these three file
 
 - `scene_playback_observer.dll`
 - `scene_playback_installer.exe`
-- `WwPoser.ScenePlayback.ManagedBridge.dll`
+- `WwPoser.ScenePlayback.ManagedBridge40.dll`
 
 The observer compiles game addresses and layouts from `data/game_compat/ww_runtime.json`. Compiler intermediates go to the ignored `build/scene_playback_compile/` directory. `-Check` verifies the existing manifest and three runtime files without compiling or loading them.
 
@@ -37,7 +37,7 @@ To rebuild and stage the self-contained desktop player, including the flat owned
 
 Use `-OwnedMmdPackageDirectory` on `build_player.ps1` to select another runtime build directory. Without `-Rebuild`, the player build checks the existing runtime manifest before copying the three binaries. The portable player's top-level `manifest.json` records those binaries along with the rest of the package. The portable player includes its .NET runtime.
 
-Restart the game before using the renamed runtime if the previous playback host has already been loaded into that game process.
+The 4.0 helper has a distinct assembly identity from the 3.8 helper. Stop and confirm restoration before changing versions. Restart the game when replacing an already-loaded 4.0 helper.
 
 ## Current behavior
 

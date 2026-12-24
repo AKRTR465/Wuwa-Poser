@@ -136,17 +136,19 @@ static ng::Binding Bind(Reader& r,const Pool& pool,const Go& go,const Config& c,
 }
 static Json HeadJson(const ue_memory::ArrayHead& h){return {{"data",Hex(h.data)},{"num",h.num},{"capacity",h.max}};}
 static Json RootJson(Reader& r,const Pool& pool,const ng::RootSnapshot& roots){
-    Json names=Json::array(),wordsList=Json::array(),indices=Json::array();bool decoded=roots.read&&roots.roots.num>0;
+    Json names=Json::array(),displayNames=Json::array(),wordsList=Json::array(),indices=Json::array();bool decoded=roots.read&&roots.roots.num>0;
     if(roots.read)for(int32_t i=0;i<roots.roots.num;++i){const auto* row=roots.bytes.data()+size_t(i)*ng::kRootStride;
         const std::array<uint32_t,3> words{{At<uint32_t>(row,0),At<uint32_t>(row,compat::NameWordBytes),At<uint32_t>(row,compat::NameNumberOffset)}};
-        std::string name;const bool named=FullName(r,pool,words,name);const auto found=std::find(referenceBoneNames.begin(),referenceBoneNames.end(),name);
-        const bool matched=named&&found!=referenceBoneNames.end();decoded=decoded&&matched;wordsList.push_back(words);names.push_back(named?Json(name):Json(nullptr));
+        std::string name;const bool named=FullName(r,pool,words,name);
+        const auto found=std::find_if(referenceBoneNames.begin(),referenceBoneNames.end(),[&](const std::string& reference){return ww_object::SameName(reference,name);});
+        const bool matched=named&&found!=referenceBoneNames.end();decoded=decoded&&matched;wordsList.push_back(words);
+        displayNames.push_back(named?Json(name):Json(nullptr));names.push_back(matched?Json(*found):named?Json(name):Json(nullptr));
         indices.push_back(matched?Json(size_t(found-referenceBoneNames.begin())):Json(nullptr));
     }
     const bool verified=rootLayoutVerified&&roots.headers_read&&roots.extended.num==0&&decoded;
     const char* reason=!rootLayoutVerified?"layout_not_verified":!roots.headers_read?"headers_unreadable":roots.extended.num!=0?"extended_root_array_not_empty":
         !roots.read?"root_array_unreadable_or_out_of_bounds":!roots.roots.num?"empty_root_array":!decoded?"root_fname_unresolved_or_absent_from_reference":"verified";
-    return {{"root_bones",names},{"root_bones_verified",verified},{"root_bones_reason",reason},{"root_bone_name_words",wordsList},
+    return {{"root_bones",names},{"root_display_names",displayNames},{"root_bones_verified",verified},{"root_bones_reason",reason},{"root_bone_name_words",wordsList},
         {"root_reference_indices",indices},{"root_array",HeadJson(roots.roots)},{"extended_root_array",HeadJson(roots.extended)},
         {"root_layout_verified",rootLayoutVerified},{"root_stride",ng::kRootStride}};
 }

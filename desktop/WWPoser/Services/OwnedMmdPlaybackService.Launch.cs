@@ -6,7 +6,7 @@ namespace WWPoser.Services;
 public sealed partial class OwnedMmdPlaybackService
 {
     private readonly NativeTargetSession nativeTarget = new(repoRoot);
-    public const string HelperFilename = "WwPoser.ScenePlayback.ManagedBridge.dll";
+    public const string HelperFilename = "WwPoser.ScenePlayback.ManagedBridge40.dll";
     private const string InstallerFilename = "scene_playback_installer.exe";
     private static readonly string[] RuntimeFiles = ["scene_playback_observer.dll", InstallerFilename, HelperFilename];
     private static readonly string[] SessionOnlyKeys = ["camera_observation", "controller_address", "camera_controller_address", "camera_pawn_address", "native_graph_binding", "animation_target"];

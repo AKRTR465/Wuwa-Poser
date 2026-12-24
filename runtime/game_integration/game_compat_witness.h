@@ -20,6 +20,40 @@ inline bool CompatibleId(const Json& cfg,const char* identity,Json& checks,std::
     if(!valid)error="compatibility configuration differs from compiled carrier";
     return valid;
 }
+template<class Read> Json Candidate(Read&& read,Address image,Address imageBytes,const std::vector<resolution::Range>& executable,
+                                    const Json& witness,const std::vector<uint8_t>& exact) {
+    Json result={{"execution_authorized",false},{"candidate_requires_review",true},{"complete",false}};
+    resolution::Pattern pattern{exact,std::vector<uint8_t>(exact.size(),0xff)};
+    if(witness.contains("signature_bytes_hex")||witness.contains("signature_mask_hex")){
+        const auto bytes=witness.find("signature_bytes_hex"),mask=witness.find("signature_mask_hex");
+        std::string error;
+        if(bytes==witness.end()||!bytes->is_string()||mask==witness.end()||!mask->is_string()||
+           mask->get_ref<const std::string&>().empty()||
+           !resolution::ParsePattern(bytes->get_ref<const std::string&>(),mask->get_ref<const std::string&>(),pattern,error)){
+            result["status"]="invalid_signature";
+            result["reason"]=error.empty()?"explicit signature bytes and mask are both required":error;
+            return result;
+        }
+        result["pattern_kind"]="explicit_mask";
+    }else{
+        result["pattern_kind"]="exact_function_bytes";
+    }
+    const auto scan=resolution::FindUnique(read,executable,pattern);
+    result["status"]=resolution::Name(scan.status);
+    result["complete"]=scan.complete;
+    result["matches_lower_bound"]=scan.matches;
+    result["executable_section_count"]=executable.size();
+    if(scan.status==resolution::ScanStatus::Unique){
+        const auto rva=scan.address-image;
+        const bool code=std::any_of(executable.begin(),executable.end(),[&](const auto& range){
+            return resolution::Contains(range,scan.address,exact.size());
+        });
+        result["candidate_rva"]=Hex(rva);
+        result["full_function_span_executable"]=code;
+        result["exact_function_bytes_match"]=code&&resolution::VerifyBytes(read,image,imageBytes,rva,exact)==resolution::VerifyStatus::Match;
+    }
+    return result;
+}
 template<class Read> bool VerifyFunctions(Read&& read,Address image,Address imageBytes,const Json& witnesses,const std::vector<Function>& required,Json& checks,const char* group,std::string& error){
     error.clear();
     if(!witnesses.is_array()||witnesses.size()!=required.size()||required.empty()){
@@ -57,7 +91,10 @@ template<class Read> bool VerifyFunctions(Read&& read,Address image,Address imag
                 check["performed"]=true;check["executable_section_verified"]=code;
                 check["status"]=code?resolution::Name(status):"outside_executable_sections";check["matched"]=code&&status==resolution::VerifyStatus::Match;
                 check["execution_authorized"]=code&&status==resolution::VerifyStatus::Match;
-                if(!code||status!=resolution::VerifyStatus::Match)accepted=false;
+                if(!code||status!=resolution::VerifyStatus::Match){
+                    accepted=false;
+                    check["relocation_candidate"]=Candidate(read,image,imageBytes,executable,row,bytes);
+                }
             }
         }
         if(!check["matched"].get<bool>()&&error.empty())error=std::string(group)+": function byte verification failed for "+expected.label;

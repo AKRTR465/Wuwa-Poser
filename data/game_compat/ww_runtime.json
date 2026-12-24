@@ -1,36 +1,36 @@
 {
   "schema": 1,
-  "profile_id": "wuwa-3.8.0-physics-check-v1",
+  "profile_id": "wuwa-4.0.0-physics-check-v1",
   "source_baseline": "d94f861577e38efe9a07454de6463a4165d83804",
   "description": "Version-sensitive game constants. native is compiled into C++, managed into C#, and shared into both. Character resource profiles remain separate.",
   "native": {
     "GObjectsRva": {
       "type": "u64",
-      "value": "0x970d150"
+      "value": "0xa3b7740"
     },
     "NamePoolRva": {
       "type": "u64",
-      "value": "0x96d04c0"
+      "value": "0xa356a80"
     },
     "EngineFrameRva": {
       "type": "u64",
-      "value": "0x9698458"
+      "value": "0xa342f48"
     },
     "FunctionSetMorphTargetRva": {
       "type": "u64",
-      "value": "0x4d13810"
+      "value": "0x561cb00"
     },
     "FunctionUpdateCameraRva": {
       "type": "u64",
-      "value": "0x51d6560"
+      "value": "0x5b11b10"
     },
     "VtableLocalToComponentRva": {
       "type": "u64",
-      "value": "0x813b708"
+      "value": "0x8cc9498"
     },
     "VtableKawaiiPhysicsSingleRva": {
       "type": "u64",
-      "value": "0x71c86f0"
+      "value": "0x8330a00"
     },
     "PointerMinimum": {
       "type": "u64",
@@ -262,15 +262,15 @@
     },
     "ComponentAssetOffset": {
       "type": "u32",
-      "value": "0x5d0"
+      "value": "0x618"
     },
     "ComponentMainAnimOffset": {
       "type": "u32",
-      "value": "0x910"
+      "value": "0x960"
     },
     "ComponentExternalRouteOffset": {
       "type": "u32",
-      "value": "0x145a"
+      "value": "0x14f2"
     },
     "ComponentToWorldOffset": {
       "type": "u32",
@@ -278,51 +278,51 @@
     },
     "AssetSkeletonOffset": {
       "type": "u32",
-      "value": "0xe8"
+      "value": "0xf0"
     },
     "AssetRefBoneInfoOffset": {
       "type": "u32",
-      "value": "0x3c8"
+      "value": "0x3d0"
     },
     "AssetMorphArrayOffset": {
       "type": "u32",
-      "value": "0x378"
+      "value": "0x380"
     },
     "ComponentMorphMapOffset": {
       "type": "u32",
-      "value": "0xef0"
+      "value": "0xf40"
     },
     "ComponentPoseBuffer0Offset": {
       "type": "u32",
-      "value": "0x630"
+      "value": "0x678"
     },
     "ComponentPoseBuffer1Offset": {
       "type": "u32",
-      "value": "0x640"
+      "value": "0x688"
     },
     "ComponentPublishedPoseOffset": {
       "type": "u32",
-      "value": "0x680"
+      "value": "0x6c8"
     },
     "ComponentLocalPoseOffset": {
       "type": "u32",
-      "value": "0x950"
+      "value": "0x9a0"
     },
     "ComponentPoseReadIndexOffset": {
       "type": "u32",
-      "value": "0x6c0"
+      "value": "0x708"
     },
     "ComponentPosePreviousIndexOffset": {
       "type": "u32",
-      "value": "0x6c4"
+      "value": "0x70c"
     },
     "ComponentPoseGenerationOffset": {
       "type": "u32",
-      "value": "0x6c8"
+      "value": "0x710"
     },
     "ComponentPoseFlagsOffset": {
       "type": "u32",
-      "value": "0x80c"
+      "value": "0x854"
     },
     "AnimContextProxyOffset": {
       "type": "u32",
@@ -394,7 +394,7 @@
     },
     "AnimProxyBoneContainerOffset": {
       "type": "u32",
-      "value": "0x5a0"
+      "value": "0x5b0"
     },
     "BoneContainerWeakMeshOffset": {
       "type": "u32",
@@ -466,27 +466,27 @@
     },
     "FunctionLocalToComponentBytes": {
       "type": "u32",
-      "value": "0x21e"
+      "value": 542
     },
     "FunctionSharedSkeletalControlEvaluateCSBytes": {
       "type": "u32",
-      "value": "0xfd"
+      "value": 253
     },
     "FunctionSharedSkeletalControlUpdateBytes": {
       "type": "u32",
-      "value": "0x1cd"
+      "value": 461
     },
     "FunctionGroupEvaluateBytes": {
       "type": "u32",
-      "value": "0x1ab"
+      "value": 427
     },
     "FunctionAllocateSerialNumberBytes": {
       "type": "u32",
-      "value": "0xa9"
+      "value": 169
     },
     "FunctionAssignWeakObjectBytes": {
       "type": "u32",
-      "value": "0x3b"
+      "value": 59
     },
     "ControllerCameraManagerOffset": {
       "type": "u32",
@@ -506,11 +506,11 @@
     },
     "CameraCacheOffset": {
       "type": "u32",
-      "value": "0x2f00"
+      "value": "0x2f40"
     },
     "CameraLastCacheOffset": {
       "type": "u32",
-      "value": "0x39d0"
+      "value": "0x3a20"
     },
     "CameraPovOffset": {
       "type": "u32",
@@ -558,19 +558,19 @@
     },
     "FunctionPublishRva": {
       "type": "u64",
-      "value": "0x4cfc880"
+      "value": "0x56005d0"
     },
     "SlotComponentPublishRva": {
       "type": "u64",
-      "value": "0x818d1c0"
+      "value": "0x8d1f358"
     },
     "RegisteredGameThreadIdRva": {
       "type": "u64",
-      "value": "0x9698480"
+      "value": "0xa342f70"
     },
     "RegisteredGameThreadInitializedRva": {
       "type": "u64",
-      "value": "0x9698490"
+      "value": "0xa342f80"
     },
     "ObjectArrayObjectsOffset": {
       "type": "u32",
@@ -642,39 +642,39 @@
     },
     "FunctionGroupUpdatePhysicsSettingsBytes": {
       "type": "u32",
-      "value": "0x471"
+      "value": 1137
     },
     "FunctionGroupSimulateBytes": {
       "type": "u32",
-      "value": "0x18fe"
+      "value": 6398
     },
     "FunctionGroupApplyResultBytes": {
       "type": "u32",
-      "value": "0x6af"
+      "value": 1711
     },
     "FunctionGroupUpdateCapsuleLimitsBytes": {
       "type": "u32",
-      "value": "0x241"
+      "value": 577
     },
     "FunctionGroupWorldCollisionBytes": {
       "type": "u32",
-      "value": "0x486"
+      "value": 1158
     },
     "FunctionGroupCollisionCandidateBytes": {
       "type": "u32",
-      "value": "0x476"
+      "value": 1142
     },
     "FunctionCapsuleContactsABytes": {
       "type": "u32",
-      "value": "0x262"
+      "value": 610
     },
     "FunctionCapsuleContactsBBytes": {
       "type": "u32",
-      "value": "0x2af"
+      "value": 687
     },
     "FunctionCapsuleContactsCBytes": {
       "type": "u32",
-      "value": "0x3d3"
+      "value": 979
     },
     "KawaiiSettingsOffset": {
       "type": "u32",
@@ -742,11 +742,11 @@
     },
     "GravityConjugateSignsRva": {
       "type": "u64",
-      "value": "0x954a290"
+      "value": "0xa219380"
     },
     "VtableKawaiiPhysicsGroupRva": {
       "type": "u64",
-      "value": "0x71c8828"
+      "value": "0x8330b38"
     }
   },
   "managed": {
@@ -926,63 +926,63 @@
   "shared": {
     "SourceBuildSha256": {
       "type": "string",
-      "value": "38b3980f0436d8ead42a0ff8c45c183936ed02cd8b4b33944a03316b68cfd887"
+      "value": "a79a2a6fa2ecb5c9ad23316b30270be6a61861ac7794c25c347fff9ee9982d10"
     },
     "FunctionAllocateSerialNumberRva": {
       "type": "u64",
-      "value": "0x30f3e80"
+      "value": "0x3946210"
     },
     "FunctionAssignWeakObjectRva": {
       "type": "u64",
-      "value": "0x3106f30"
+      "value": "0x3959620"
     },
     "FunctionLocalToComponentRva": {
       "type": "u64",
-      "value": "0x4b14450"
+      "value": "0x53faf90"
     },
     "FunctionSharedSkeletalControlEvaluateCSRva": {
       "type": "u64",
-      "value": "0x46a8910"
+      "value": "0x4f84440"
     },
     "FunctionSharedSkeletalControlUpdateRva": {
       "type": "u64",
-      "value": "0x46e2880"
+      "value": "0x4fbfa80"
     },
     "FunctionGroupEvaluateRva": {
       "type": "u64",
-      "value": "0xa567f0"
+      "value": "0x26836f0"
     },
     "FunctionGroupInitializeBoneReferencesRva": {
       "type": "u64",
-      "value": "0xa593c0"
+      "value": "0x2685e20"
     },
     "FunctionGroupInitializeModifyBonesRva": {
       "type": "u64",
-      "value": "0xa58910"
+      "value": "0x2685370"
     },
     "FunctionComponentSpaceTransformGetterRva": {
       "type": "u64",
-      "value": "0xa57f20"
+      "value": "0x17ed6d0"
     },
     "FunctionAnimInstanceRootEvaluationCounterRva": {
       "type": "u64",
-      "value": "0x4af5f30"
+      "value": "0x53dc540"
     },
     "FunctionCachedPoseEvaluationCounterRva": {
       "type": "u64",
-      "value": "0x4b16290"
+      "value": "0x53fcdd0"
     },
     "FunctionSkeletalControlLODAllowedRva": {
       "type": "u64",
-      "value": "0x4b23790"
+      "value": "0x540a330"
     },
     "FunctionGroupIsValidToEvaluateRva": {
       "type": "u64",
-      "value": "0xa59700"
+      "value": "0x2686130"
     },
     "FunctionSharedUpdateInternalRva": {
       "type": "u64",
-      "value": "0xa5d4d0"
+      "value": "0x2688ae0"
     },
     "AlphaTypeFloat": {
       "type": "u32",
@@ -998,39 +998,47 @@
     },
     "FunctionGroupUpdatePhysicsSettingsRva": {
       "type": "u64",
-      "value": "0xa5d990"
+      "value": "0x2688fa0"
     },
     "FunctionGroupSimulateRva": {
       "type": "u64",
-      "value": "0xa5b750"
+      "value": "0x2686d60"
     },
     "FunctionGroupApplyResultRva": {
       "type": "u64",
-      "value": "0xa51030"
+      "value": "0x2680150"
     },
     "FunctionGroupUpdateCapsuleLimitsRva": {
       "type": "u64",
-      "value": "0xa5d280"
+      "value": "0x2688890"
     },
     "FunctionGroupWorldCollisionRva": {
       "type": "u64",
-      "value": "0xa5eaf0"
+      "value": "0x268a100"
     },
     "FunctionGroupCollisionCandidateRva": {
       "type": "u64",
-      "value": "0xa4c220"
+      "value": "0x267b340"
     },
     "FunctionCapsuleContactsARva": {
       "type": "u64",
-      "value": "0xa4ff20"
+      "value": "0x267f040"
     },
     "FunctionCapsuleContactsBRva": {
       "type": "u64",
-      "value": "0xa4ce90"
+      "value": "0x267bfb0"
     },
     "FunctionCapsuleContactsCRva": {
       "type": "u64",
-      "value": "0xa4cab0"
+      "value": "0x267bbd0"
+    },
+    "NativeFunctionEvidenceFile": {
+      "type": "string",
+      "value": "native_functions_4_0.json"
+    },
+    "SourceGameVersion": {
+      "type": "string",
+      "value": "4.0.0"
     }
   }
 }

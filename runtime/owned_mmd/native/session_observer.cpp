@@ -2,6 +2,7 @@
 #include "mono_owned_public_facade.h"
 #include "scene_playback.h"
 #include "owned_recovery.h"
+#include "../../game_integration/game_thread_diagnostics.h"
 #include <atomic>
 #include <functional>
 
@@ -86,10 +87,30 @@ static DWORD WINAPI Worker(LPVOID){
             {"initialized_rva",Hex(ww_game_compat::RegisteredGameThreadInitializedRva)},
             {"registered_thread_id",idRead?Json(registeredThread):Json(nullptr)},
             {"initialized_flag",initializedRead?Json(threadInitialized):Json(nullptr)}};
-        Require(std::string(threadStatus)=="verified","selected window thread is not registered GameThread");
+        if(std::string_view(threadStatus)!="verified"){
+            try{
+                MODULEINFO module{};
+                if(GetModuleInformation(GetCurrentProcess(),GetModuleHandleW(nullptr),&module,sizeof(module))){
+                    const auto read=[&](Address address,void* data,size_t bytes){return threadReader.Read(address,data,bytes);};
+                    out["game_thread_check"]["relocation"]=ww_game_thread_diagnostics::Collect(read,host,module.SizeOfImage,config.thread);
+                }
+            }catch(const std::exception& error){
+                out["game_thread_check"]["relocation"]={{"status","error"},{"reason",error.what()}};
+            }
+            throw std::runtime_error("selected window thread is not registered GameThread");
+        }
         calls_ready.store(true,std::memory_order_release);
         run(owned::Action::BeginTarget);began=bridge.BeginEntered();
-        while(!(loaded=dispatch(owned::Action::CheckLoaded))&&!Cancelled())Sleep(1000);
+        std::string loadingReason;
+        while(!(loaded=dispatch(owned::Action::CheckLoaded))&&!Cancelled()){
+            if(completed_reason!=loadingReason){
+                loadingReason=completed_reason;
+                ww_report::Save(dir/L"owned_loading_status.json",{{"status","waiting"},{"reason",loadingReason}});
+            }
+            for(const auto* fatal:{"MissingMethodException","MissingFieldException","TypeLoadException","MethodAccessException"})
+                if(loadingReason.find(fatal)!=std::string::npos)throw std::runtime_error(loadingReason);
+            Sleep(1000);
+        }
         Require(loaded&&!Cancelled(),"owned role did not finish loading");
         run(owned::Action::ShowAtLocal);shown=true;
         auto shownStatus=Baseline(config);shownStatus["show_returned"]=true;ww_report::Save(dir/L"owned_display_shown.json",shownStatus);

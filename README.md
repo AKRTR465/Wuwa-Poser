@@ -4,7 +4,7 @@
 
 [下载 Windows 版](https://github.com/AKRTR465/Wuwa-Poser/releases) · [播放器指南](tools/MMD_PLAYER.md) · [构建说明](docs/BUILDING.md) · [问题反馈](https://github.com/AKRTR465/Wuwa-Poser/issues)
 
-当前版本为 **v0.3.1**，面向 Windows x64，适配鸣潮 3.8.0。角色目录包含 65 个配置、82 个角色与皮肤组合及 4 个独立形态选项。
+鸣潮 4.0.0 请下载 [v0.3.2 测试版（Windows x64）](https://github.com/AKRTR465/Wuwa-Poser/releases/tag/v0.3.2)。本版适配已核对的 4.0.0 构建，沿用 65 个配置、82 个角色与皮肤组合及 4 个独立形态选项，尚未补录 4.0 新角色。实机验证范围见 [游戏兼容记录](docs/GAME_COMPATIBILITY.md)。
 
 播放和站位预览可在鸣潮处于后台时发起。整场预设会保存每位演员开演前和播放中已应用的物理调整，包括碰撞胶囊。完整变更见 [更新日志](CHANGELOG.md)。
 

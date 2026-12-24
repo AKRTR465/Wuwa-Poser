@@ -3,7 +3,7 @@ namespace WwPoser.Compat
 {
 internal static class GameCompat
 {
-    internal const string CompatibilityId = "wuwa-3.8.0-physics-check-v1:efa85b1efe130941a4ef37acb9e9538e0138cde6813edf98178332d252ffb5a0";
+    internal const string CompatibilityId = "wuwa-4.0.0-physics-check-v1:c98cb482a6598ad8489ffd07436735b6814401cb49011fbd510478d4175f3f95";
     internal const int EntityFlagRegistered = 16;
     internal const int EntityFlagRetired = 128;
     internal const int EntityHandleIndexShift = 16;
@@ -50,30 +50,32 @@ internal static class GameCompat
     internal const uint AlphaTypeBool = 0x1U;
     internal const uint AlphaTypeCurve = 0x2U;
     internal const uint AlphaTypeFloat = 0x0U;
-    internal const ulong FunctionAllocateSerialNumberRva = 0x30f3e80UL;
-    internal const ulong FunctionAnimInstanceRootEvaluationCounterRva = 0x4af5f30UL;
-    internal const ulong FunctionAssignWeakObjectRva = 0x3106f30UL;
-    internal const ulong FunctionCachedPoseEvaluationCounterRva = 0x4b16290UL;
-    internal const ulong FunctionCapsuleContactsARva = 0xa4ff20UL;
-    internal const ulong FunctionCapsuleContactsBRva = 0xa4ce90UL;
-    internal const ulong FunctionCapsuleContactsCRva = 0xa4cab0UL;
-    internal const ulong FunctionComponentSpaceTransformGetterRva = 0xa57f20UL;
-    internal const ulong FunctionGroupApplyResultRva = 0xa51030UL;
-    internal const ulong FunctionGroupCollisionCandidateRva = 0xa4c220UL;
-    internal const ulong FunctionGroupEvaluateRva = 0xa567f0UL;
-    internal const ulong FunctionGroupInitializeBoneReferencesRva = 0xa593c0UL;
-    internal const ulong FunctionGroupInitializeModifyBonesRva = 0xa58910UL;
-    internal const ulong FunctionGroupIsValidToEvaluateRva = 0xa59700UL;
-    internal const ulong FunctionGroupSimulateRva = 0xa5b750UL;
-    internal const ulong FunctionGroupUpdateCapsuleLimitsRva = 0xa5d280UL;
-    internal const ulong FunctionGroupUpdatePhysicsSettingsRva = 0xa5d990UL;
-    internal const ulong FunctionGroupWorldCollisionRva = 0xa5eaf0UL;
-    internal const ulong FunctionLocalToComponentRva = 0x4b14450UL;
-    internal const ulong FunctionSharedSkeletalControlEvaluateCSRva = 0x46a8910UL;
-    internal const ulong FunctionSharedSkeletalControlUpdateRva = 0x46e2880UL;
-    internal const ulong FunctionSharedUpdateInternalRva = 0xa5d4d0UL;
-    internal const ulong FunctionSkeletalControlLODAllowedRva = 0x4b23790UL;
-    internal const string SourceBuildSha256 = "38b3980f0436d8ead42a0ff8c45c183936ed02cd8b4b33944a03316b68cfd887";
+    internal const ulong FunctionAllocateSerialNumberRva = 0x3946210UL;
+    internal const ulong FunctionAnimInstanceRootEvaluationCounterRva = 0x53dc540UL;
+    internal const ulong FunctionAssignWeakObjectRva = 0x3959620UL;
+    internal const ulong FunctionCachedPoseEvaluationCounterRva = 0x53fcdd0UL;
+    internal const ulong FunctionCapsuleContactsARva = 0x267f040UL;
+    internal const ulong FunctionCapsuleContactsBRva = 0x267bfb0UL;
+    internal const ulong FunctionCapsuleContactsCRva = 0x267bbd0UL;
+    internal const ulong FunctionComponentSpaceTransformGetterRva = 0x17ed6d0UL;
+    internal const ulong FunctionGroupApplyResultRva = 0x2680150UL;
+    internal const ulong FunctionGroupCollisionCandidateRva = 0x267b340UL;
+    internal const ulong FunctionGroupEvaluateRva = 0x26836f0UL;
+    internal const ulong FunctionGroupInitializeBoneReferencesRva = 0x2685e20UL;
+    internal const ulong FunctionGroupInitializeModifyBonesRva = 0x2685370UL;
+    internal const ulong FunctionGroupIsValidToEvaluateRva = 0x2686130UL;
+    internal const ulong FunctionGroupSimulateRva = 0x2686d60UL;
+    internal const ulong FunctionGroupUpdateCapsuleLimitsRva = 0x2688890UL;
+    internal const ulong FunctionGroupUpdatePhysicsSettingsRva = 0x2688fa0UL;
+    internal const ulong FunctionGroupWorldCollisionRva = 0x268a100UL;
+    internal const ulong FunctionLocalToComponentRva = 0x53faf90UL;
+    internal const ulong FunctionSharedSkeletalControlEvaluateCSRva = 0x4f84440UL;
+    internal const ulong FunctionSharedSkeletalControlUpdateRva = 0x4fbfa80UL;
+    internal const ulong FunctionSharedUpdateInternalRva = 0x2688ae0UL;
+    internal const ulong FunctionSkeletalControlLODAllowedRva = 0x540a330UL;
+    internal const string NativeFunctionEvidenceFile = "native_functions_4_0.json";
+    internal const string SourceBuildSha256 = "a79a2a6fa2ecb5c9ad23316b30270be6a61861ac7794c25c347fff9ee9982d10";
+    internal const string SourceGameVersion = "4.0.0";
     internal static string AddressHex(ulong value) => "0x" + value.ToString("x", System.Globalization.CultureInfo.InvariantCulture);
 }
 }

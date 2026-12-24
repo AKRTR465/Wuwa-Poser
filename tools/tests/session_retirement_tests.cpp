@@ -18,6 +18,52 @@ static void Converter(void*,void*){++converterCalls;}
 static void Group(void*,void*){++groupCalls;}
 template<class Action>static bool Rejected(Action&& action){try{action();return false;}catch(const std::runtime_error&){return true;}}
 
+static void ReferenceSkeletonDiagnostic(const std::filesystem::path& output){
+    namespace compat=ww_game_compat;
+    constexpr size_t candidateOffset=0x500;
+    std::array<uint8_t,0x700> asset{};
+    std::array<uint8_t,0x1200> mesh{};
+    alignas(8) std::array<uint8_t,compat::ReferenceBoneInfoBytes> correct{},different{};
+    const int32_t rootParent=-1;
+    std::memcpy(correct.data()+compat::ReferenceBoneParentOffset,&rootParent,sizeof(rootParent));
+    const ue_memory::ArrayHead configured{uint64_t(different.data()),1,1};
+    const ue_memory::ArrayHead candidate{uint64_t(correct.data()),1,1};
+    std::memcpy(asset.data()+compat::AssetRefBoneInfoOffset,&configured,sizeof(configured));
+    std::memcpy(asset.data()+candidateOffset,&candidate,sizeof(candidate));
+
+    alignas(8) std::array<uint8_t,32> name{};
+    const uint16_t nameHeader=4u<<compat::NameEntryLengthShift;
+    std::memcpy(name.data()+compat::NameEntryHeaderOffset,&nameHeader,sizeof(nameHeader));
+    std::memcpy(name.data()+compat::NameEntryTextOffset,"Root",4);
+    const auto block=uint64_t(name.data());
+    auto& r=scene::runtime;
+    r.pool.blocks=uint64_t(&block);
+    r.directory=output;
+    auto actor=std::make_unique<scene::ActorRuntime>();
+    actor->slot=1;
+    actor->config=Json::object();
+    actor->tokens[scene::Asset].object=uint64_t(asset.data());
+    actor->tokens[scene::Mesh].object=uint64_t(mesh.data());
+    actor->tokens[scene::Skeleton].object=uint64_t(asset.data()+0x100);
+    actor->tokens[scene::MainAnim].object=uint64_t(mesh.data()+0x100);
+    actor->boneNames={"root"};
+    actor->parents={rootParent};
+    auto reader=scene::CurrentProcess();
+    Check(Rejected([&]{scene::VerifyReferenceSkeleton(*actor,reader,0);}),"alternate skeleton layout still rejects configured skeleton mismatch");
+    const auto report=Json::parse(std::ifstream(output/L"reference_skeleton_diagnostic.json"));
+    Check(report.at("configured_count")==1&&report.at("execution_authorized")==false,"skeleton report captures configured data without authorizing playback");
+    const auto& candidates=report.at("reference_candidates");
+    const auto candidateOffsetHex=Hex(candidateOffset);
+    Check(std::any_of(candidates.begin(),candidates.end(),[&candidateOffsetHex](const auto& row){
+        return row.at("offset")==candidateOffsetHex&&row.at("stride")==compat::ReferenceBoneInfoBytes;
+    }),"diagnostic finds the matching alternate layout");
+    const auto& differences=report.at("bone_differences");
+    Check(differences.size()==1&&differences[0].at("expected_parent")==-1&&differences[0].at("actual_parent")==0,
+        "skeleton report captures the parent mismatch");
+    r.pool={};
+    r.directory.clear();
+}
+
 static void RunTests(){
     auto& r=scene::runtime;auto& hub=native::hub;
     auto actor=std::make_unique<scene::ActorRuntime>();auto& a=*actor;
@@ -70,8 +116,13 @@ static void RunTests(){
     Check(scene::ReleaseRetiredPayload(terminal)&&scene::Status()==terminal,"payload retirement is idempotent");
     std::cout<<"session retirement: "<<assertions<<" assertions passed\n";
 }
-int main(){
-    try{RunTests();return 0;}
+int main(int argc,char** argv){
+    try{
+        Check(argc>2,"session retirement checks require a build output directory");
+        ReferenceSkeletonDiagnostic(std::filesystem::u8path(argv[2]));
+        RunTests();
+        return 0;
+    }
     catch(const std::exception& error){
         std::cerr<<"session retirement: unexpected exception after "<<assertions<<" assertions: "<<error.what()<<'\n';
         return 1;

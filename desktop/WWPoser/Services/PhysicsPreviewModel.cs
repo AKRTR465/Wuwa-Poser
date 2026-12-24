@@ -10,7 +10,7 @@ internal sealed record PhysicsModelMesh(PhysicsModelJoint[] Joints, PhysicsModel
 internal sealed record PhysicsPreviewModel(PhysicsModelMesh[] Meshes)
 {
     public static string CacheDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "WuwaPoser", "physics_mesh_cache", "wuwa-3.8.0");
+        "WuwaPoser", "physics_mesh_cache", "wuwa-" + GameCompat.SourceGameVersion);
 
     public static PhysicsPreviewModel? Load(string directory, OwnedCharacterSelection character, IReadOnlyList<PhysicsBone> bones)
     {

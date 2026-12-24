@@ -76,7 +76,7 @@ finally { temporary.Delete(recursive: true); }
 static DirectoryInfo[] InstalledPatches(DirectoryInfo paks)
 {
     if (paks.Parent is not { Name: "Content", Parent: { } client }) return [];
-    var resources = Path.Combine(client.FullName, "Saved", "Resources", "3.8.0");
+    var resources = Path.Combine(client.FullName, "Saved", "Resources", WwPoser.Compat.GameCompat.SourceGameVersion);
     return new[] { Path.Combine(resources, "Resource"), Path.Combine(resources, "Resource_UHD"), Path.Combine(resources, "Resource_HD") }
         .Where(Directory.Exists).Select(path => new DirectoryInfo(path)).ToArray();
 }

@@ -6,7 +6,7 @@ public sealed partial class NativeGraphService(string repoRoot)
     // Function byte evidence captured from the supported game build.
     internal FunctionEvidence LoadEvidence()
     {
-        var witness = JsonData.ReadObject(Path.Combine(root, "data", "runtime_contracts", "native_functions_3_8.json"));
+        var witness = JsonData.ReadObject(Path.Combine(root, "data", "runtime_contracts", GameCompat.NativeFunctionEvidenceFile));
         Contract.Require(Contract.S(witness, "source_sha256") == GameCompat.SourceBuildSha256, "函数字节证据与当前游戏兼容配置的版本不符。");
         return new FunctionEvidence(Contract.A(witness, "functions"));
     }

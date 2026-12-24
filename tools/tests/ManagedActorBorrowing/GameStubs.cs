@@ -75,12 +75,14 @@ public class UiRoleMorphComponent
     public bool SetMorphType(EUiModelMorphType value) { if (!SpecialMeshes.TryGetValue(Model.RoleData.Role, out var mesh)) return false; form = value; Model.Actor.ChangeMesh(mesh, new(), null, null, 0); return true; }
 }
 public class UiModelDecorationParam { }
+public class UiModelChildMeshParam { public string SlotKey, ComponentName; public USkeletalMesh SkeletalMesh; public bool DefaultVisible; }
 public class UiModelActorComponent
 {
     public AActor Actor; public USkeletalMeshComponent MainMeshComponent; public List<USkeletalMeshComponent> ChildMeshComponentList;
-    public void ChangeMesh(USkeletalMesh mesh, UClass anim, List<USkeletalMesh> children, List<UiModelDecorationParam> decorations, int lod)
+    public void ChangeMesh(USkeletalMesh mesh, UClass anim, List<UiModelChildMeshParam> children, List<UiModelDecorationParam> decorations, int lod)
     {
-        MainMeshComponent = new() { Owner = Actor, SkeletalMesh = mesh }; ChildMeshComponentList = children?.Select(child => new USkeletalMeshComponent { Owner = Actor, SkeletalMesh = child }).ToList();
+        if (children != null && children.Any(child => !child.DefaultVisible || child.SlotKey != child.SkeletalMesh.GetName() || child.ComponentName != child.SkeletalMesh.GetName())) throw new InvalidOperationException("invalid 4.0 child mesh descriptor");
+        MainMeshComponent = new() { Owner = Actor, SkeletalMesh = mesh }; ChildMeshComponentList = children?.Select(child => new USkeletalMeshComponent { Owner = Actor, SkeletalMesh = child.SkeletalMesh }).ToList();
     }
 }
 public class UiModelDataComponent { public EUiModelLoadState ModelLoadStateInternal; public void SetVisible(bool value) { } }

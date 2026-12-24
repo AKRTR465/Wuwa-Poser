@@ -569,9 +569,30 @@ namespace WwPoser.ScenePlayback
                     if (!Valid(child) || !Valid(child.Skeleton) || Address(child.Skeleton) != Address(main.Skeleton)) throw new InvalidOperationException("Form child mesh has a different skeleton.");
                     children.Add(child);
                 }
-                owner.ActorComponent.ChangeMesh(main, anim, children, null, 0);
+                ChangeMeshes(owner.ActorComponent, main, anim, children);
             }
             owner.FormApplied = true;
+        }
+        private static void ChangeMeshes(UiModelActorComponent component, USkeletalMesh main, UClass anim, List<USkeletalMesh> children)
+        {
+            // 4.0 replaced the child USkeletalMesh list with child descriptors.
+            // Bind the live method so ordinary actors never JIT a stale signature.
+            var childType = typeof(UiModelActorComponent).Assembly.GetType("UiModelChildMeshParam", true);
+            var listType = typeof(List<>).MakeGenericType(childType);
+            var childList = (System.Collections.IList)Activator.CreateInstance(listType);
+            var meshField = Field(childType, "SkeletalMesh");
+            var slotField = Field(childType, "SlotKey");
+            var nameField = Field(childType, "ComponentName");
+            var visibleField = Field(childType, "DefaultVisible");
+            foreach (var mesh in children)
+            {
+                var child = Activator.CreateInstance(childType);
+                meshField.SetValue(child, mesh); slotField.SetValue(child, mesh.GetName());
+                nameField.SetValue(child, mesh.GetName()); visibleField.SetValue(child, true);
+                childList.Add(child);
+            }
+            var change = Method(typeof(UiModelActorComponent), "ChangeMesh", typeof(USkeletalMesh), typeof(UClass), listType, typeof(List<UiModelDecorationParam>), typeof(int));
+            change.Invoke(component, new object[] { main, anim, childList, null, 0 });
         }
         public static void CheckLoaded()
         {

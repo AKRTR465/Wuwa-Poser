@@ -57,7 +57,7 @@ static class GameCompatibilityChecks
             new JsonObject { ["label"] = "FUObjectArray_AllocateSerialNumber", ["rva"] = "0xdeadbeef", ["function_bytes_hex"] = "1122AABB" },
             new JsonObject { ["label"] = "FWeakObjectPtr_AssignObject", ["rva"] = "0xcafebabe", ["function_bytes_hex"] = "3344CCDD" },
             new JsonObject { ["label"] = "FUObjectArray_AllocateSerialNumber", ["rva"] = "0xfeedface", ["function_bytes_hex"] = "1122aabb" });
-        var versionedArchive = Path.Combine(contracts, "native_functions_3_8.json");
+        var versionedArchive = Path.Combine(contracts, GameCompat.NativeFunctionEvidenceFile);
         void SaveArchive(string build = GameCompat.SourceBuildSha256) => JsonData.Write(versionedArchive, new JsonObject
         {
             ["source_sha256"] = build, ["functions"] = new JsonArray(archive.Concat(identityFunctions).Select(row => row!.DeepClone()).ToArray())

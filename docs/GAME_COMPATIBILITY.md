@@ -36,13 +36,72 @@
 
 函数字节证据保存在按版本命名的 `data/runtime_contracts/native_functions_<版本>.json`，其 `source_sha256` 必须等于 `SourceBuildSha256`。一次演员观测读取一次档案，按函数名称选取一致的字节证据，并使用统一配置提供的 RVA。身份分配器证据和其他观测输入一同写入 `observe_target.json`。证据缺失、冲突或与目标构建不符时拒绝开始。
 
-字节不符时直接拒绝安装，不会在映像中另行搜索候选位置。函数位置相同也不证明 ABI 或动画阶段相同。
+配置地址上的字节不符时拒绝安装。诊断会在可执行区搜索唯一的候选位置，把结果记录在 `relocation_candidate` 供人工复核。函数位置相同也不证明 ABI 或动画阶段相同。
 
 运行报告：
 
 - 会话根的 `game_compatibility.json`：全局锚点来源、实际 RVA、交叉验证结果；只代表锚点验证范围。
+- `worker_result.json` 的 `game_thread_check.relocation`：线程登记校验失败时产生的只读候选。
+- 会话根的 `reference_skeleton_diagnostic.json`：骨架校验失败时记录演员槽位、参考骨数组候选和可读取的逐骨差异。
 - 身份/图观察结果的 `checks_performed`：实际执行的配置来源和代码检查。
 - 各演员原生输入目录的 `native_function_checks.json`：正式原生物理函数检查与失败原因。
+
+## 鸣潮 4.0.0 适配与实机验证
+
+2026-12-24 核对了 Windows x64 客户端，磁盘 EXE 的 SHA-256 为 `a79a2a6fa2ecb5c9ad23316b30270be6a61861ac7794c25c347fff9ee9982d10`。默认运行配置和生成物已切换为该 4.0.0 构建，完整函数字节保存在 `data/runtime_contracts/native_functions_4_0.json`，由兼容配置中的 `NativeFunctionEvidenceFile` 选择。其他游戏构建仍需重新核对。
+
+进程外调用 `K32EnumProcessModules` 时收到 Windows 错误 5。随后通过项目现有窗口线程安装器加载观察器，完成进程内只读采样。两次采样的 26 个函数字节完全一致；23 个已有原生物理函数与 3.8 档案逐指令对照，助记符序列一致，并核对发生变化的字段访问、调用和全局引用。安装器在每次观察后撤销窗口挂钩。
+
+运行时对象与名称交叉验证得到 `GObjects=0xa3b7740`、`NamePool=0xa356a80`。线程字段为 `ID=0xa342f70`、`初始化标记=0xa342f80`；两个带不同诊断文本的指令引用一致，采样 ID 与窗口线程一致，标记为 1。引擎帧号位于 `0xa342f48`，四次采样依次为 128409、128412、128415、128418。重力共轭系数位于 `0xa219380`，读回 `(-1,-1,-1,1)`。
+
+维里奈直接骨姿播放 6 秒记录 360 帧；原生物理播放 6 秒记录 355 帧原生输入，完整匹配 9 组节点。随后实测了零帧暂停启动、播放/暂停/跳转/循环、表情与 VMD 镜头、镜头模式与高度切换、完整姿态订阅、阻尼改写及原值恢复、胶囊开关及恢复、停止后同进程站位预览，以及维里奈与男漂泊者的双人原生播放。每场均确认原生状态、托管演员和挂钩恢复。汇总证据见 [4.0 运行时记录](offsets/ww_4_0_runtime.json)。
+
+当前游戏处于试用角色场景；编队里的试用角色 ID 与目录角色不同，因此这些实测使用独立创建的演员，未覆盖正式编队借用。既有角色和物理资源资料仍有 3.8 来源，运行时逐角色核对骨架与实际节点；尚未完成全目录、独立形态、场景隐藏和录屏的 4.0 实机验收，也未补录 4.0 新角色。
+
+托管 `ChangeMesh` 第三个参数由 `List<USkeletalMesh>` 改为 `List<UiModelChildMeshParam>`。适配器使用已核对的 `SkeletalMesh`、`SlotKey`、`ComponentName`、`DefaultVisible` 字段；独立形态目前通过合成对象检查，仍待实机核对。4.0 助手文件为 `WwPoser.ScenePlayback.ManagedBridge40.dll`，与旧助手身份分开。加载错误会写入 `owned_loading_status.json`，包含托管异常；缺失方法、字段或类型等错误直接进入恢复。
+
+[4.0.0 离线记录](offsets/ww_4_0_0.json)单独存放在文档目录。可用 Python 3 在仓库根目录复核，参数为本机主程序路径。检查器只读文件，遇到其他构建摘要会退出。
+
+```powershell
+python tools/check_game_offsets.py 'D:\Wuthering Waves\Wuthering Waves Game\Client\Binaries\Win64\Client-Win64-Shipping.exe'
+```
+
+### 反射表直接给出的字段
+
+从属性指针数组回查描述符，核对属性名、类型、维度和字段偏移。记录中 `entry_rva` 是指针数组中该项的模块相对地址，`offset` 是对象内字段偏移。数组字段取容器描述符，排除同名的元素描述符。29 个配置字段中有 6 个变化。
+
+| 配置字段 | 3.8.0 | 4.0.0 | 反射属性 |
+| --- | ---: | ---: | --- |
+| `ComponentAssetOffset` | `0x5d0` | `0x618` | SkeletalMesh |
+| `ComponentMainAnimOffset` | `0x910` | `0x960` | AnimScriptInstance |
+| `AssetSkeletonOffset` | `0xe8` | `0xf0` | Skeleton |
+| `AssetMorphArrayOffset` | `0x378` | `0x380` | MorphTargets |
+| `CameraCacheOffset` | `0x2f00` | `0x2f40` | CameraCachePrivate |
+| `CameraLastCacheOffset` | `0x39d0` | `0x3a20` | LastFrameCameraCachePrivate |
+
+两份缓存中的 POV 仍在 `+0x10`，相对于镜头管理器分别是 `0x2f50` 和 `0x3a30`。两份缓存间距已变为 `0xae0`。控制器、人物网格和本次列出的 Kawaii 反射字段沿用旧值。
+
+### 虚表和函数候选
+
+通过旧版虚表中相邻函数的长度序列、共享槽位和 x64 展开记录定位候选。检查器核对 5 张表的 12 个槽位及 26 个函数范围，合并连续且明确回指前段的链式展开记录。下表中的槽位相对于虚表起点，槽位地址与函数地址均为主模块 RVA。
+
+| 对象 | 虚表候选 | 槽位 | 槽位地址 | 指向的函数 |
+| --- | ---: | ---: | ---: | ---: |
+| 骨骼网格组件发布 | `0x8d1e898` | `0xac0` | `0x8d1f358` | `0x56005d0` |
+| 镜头管理器更新 | `0x8e1f058` | `0x790` | `0x8e1f7e8` | `0x5b11b10` |
+| 局部姿势转组件空间 | `0x8cc9498` | `0x20` | `0x8cc94b8` | `0x53faf90` |
+| Kawaii 单节点求值 | `0x8330a00` | `0x20` | `0x8330a20` | `0x4f84440` |
+| Kawaii 组求值 | `0x8330b38` | `0x118` | `0x8330c50` | `0x26836f0` |
+
+发布槽候选从 `+0xab8` 后移一项，`SlotComponentPublishRva` 的候选值为 `0x8d1f358`。表情入口 `FunctionSetMorphTargetRva` 候选为 `0x561cb00`，长度 205 字节。其余 23 个需字节证据的函数长度都与 3.8.0 一致。长度与展开信息只能帮助筛选，尤其是 `FunctionComponentSpaceTransformGetterRva` 有多个相同长度和展开头的候选。还需从调用方核对目标，并采集该构建的完整指令。不得把 3.8 的字节档案改名复用。
+
+### 布局与后续验证范围
+
+`neighbors` 记录 30 个相邻反射属性。其中 `CachedBoneSpaceTransforms` 位于组件的 `0xad0`，`CachedComponentSpaceTransforms` 位于 `0xae0`，`BoneSpaceShears` 位于 `0xaf0`，可用于区分动画缓存与待核对的发布缓冲区。`BoneTree` 属于 `USkeleton`，偏移为 `0x40`。
+
+离线记录的 `inferred_offsets` 保留早期推算，不计入离线检查器的已验证字段。后续进程内采样、指令访问和正式播放已核对参考骨数组 `0x3d0`、姿势双缓冲区 `0x678/0x688`、读写索引 `0x708/0x70c`、生成号 `0x710`、标记 `0x854`、局部姿势 `0x9a0`、Morph 权重表 `0xf40` 和外部分支标记 `0x14f2`。空的已发布姿势头位于 `0x6c8`。动画代理骨容器由 `0x5a0` 改为 `0x5b0`，其他已用代理身份、帧号和计数器字段在当前实测中保持一致。
+
+离线记录的 `unresolved_rvas` 表示当时尚未确定的字段；它们的后续运行时结果见上述记录。发布、镜头和 Morph 入口已补采完整运行时字节。实机通过不代表所有演员、图分支或游戏场景均已覆盖。
 
 ## 鸣潮 3.8.0 验证进度
 

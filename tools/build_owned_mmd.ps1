@@ -75,7 +75,7 @@ if($Check){
  if(Test-Path -LiteralPath $manifestPath -PathType Leaf){Remove-Item -LiteralPath $manifestPath}
  $compileDirectory=Join-Path $repo 'build\scene_playback_compile\managed'
  New-Item -ItemType Directory -Path $compileDirectory -Force|Out-Null
- $outputPath=Join-Path $packageRoot 'WwPoser.ScenePlayback.ManagedBridge.dll'
+ $outputPath=Join-Path $packageRoot 'WwPoser.ScenePlayback.ManagedBridge40.dll'
  $arguments=@('/nologo','/utf8output','/target:library','/platform:anycpu','/langversion:latest','/nullable:disable','/nostdlib+','/optimize+','/deterministic+','/unsafe-','/warn:4','/warnaserror+',('/out:"'+$outputPath+'"'))
  $arguments+=@($referencePaths | ForEach-Object {'/reference:"'+$_+'"'})
  $arguments+='"'+$sourcePath+'"'
